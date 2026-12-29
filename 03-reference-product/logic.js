@@ -45,20 +45,37 @@
      Monthly rate r = netAnnualRate / 100 / 12, contributions at month start:
        FV = P * (((1+r)^n - 1) / r) * (1+r),  n = years*12
      If r == 0, FV = P*n. */
+  function parseFinite(name, value) {
+    if (value === null || value === undefined ||
+        (typeof value === 'string' && value.trim() === '')) {
+      throw new Error(name + ' is required');
+    }
+    var num = Number(value);
+    if (!Number.isFinite(num)) throw new Error(name + ' must be a finite number');
+    return num;
+  }
+
   function sipFutureValue(input) {
-    var monthly = Number(input.monthly), years = Number(input.years);
-    var gross = Number(input.annualReturn), fee = Number(input.feeRate);
-    if (!(monthly > 0) || !(years > 0)) throw new Error('monthly and years must be positive');
-    var n = Math.round(years * 12);
+    if (!input || typeof input !== 'object') throw new Error('input is required');
+    var monthly = parseFinite('monthly', input.monthly);
+    var years = parseFinite('years', input.years);
+    var gross = parseFinite('annualReturn', input.annualReturn);
+    var fee = parseFinite('feeRate', input.feeRate);
+    if (!(monthly > 0) || monthly > 10000000) throw new Error('monthly must be in (0, 10000000]');
+    if (!Number.isInteger(years) || years < 1 || years > 40) throw new Error('years must be an integer in [1, 40]');
+    if (gross < -50 || gross > 100) throw new Error('annualReturn must be in [-50, 100]');
+    if (fee < 0 || fee > 20) throw new Error('feeRate must be in [0, 20]');
+    var n = years * 12;
     var r = (gross - fee) / 100 / 12;
     var fv = r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
     var principal = monthly * n;
     var yearly = [];
-    for (var y = 1; y <= Math.floor(years); y++) {
+    for (var y = 1; y <= years; y++) {
       var m = y * 12;
       var v = r === 0 ? monthly * m : monthly * ((Math.pow(1 + r, m) - 1) / r) * (1 + r);
       yearly.push({ year: y, principal: round2(monthly * m), value: round2(v) });
     }
+    if (!Number.isFinite(fv) || !Number.isFinite(principal)) throw new Error('result out of range');
     return {
       months: n,
       principal: round2(principal),

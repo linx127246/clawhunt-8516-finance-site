@@ -33,16 +33,28 @@
     var c = document.getElementById('sip-chart'), ctx = c.getContext('2d');
     ctx.clearRect(0, 0, c.width, c.height);
     if (!yearly.length) return;
-    var max = Math.max.apply(null, yearly.map(function (y) { return y.value; }));
+    var max = Math.max.apply(null, yearly.map(function (y) {
+      return Math.max(y.value, y.principal);
+    }));
+    if (!(max > 0)) max = 1;
     var bw = c.width / yearly.length;
+    var barW = Math.max(2, (bw - 8) / 2);
+    var labelStep = yearly.length > 20 ? 5 : (yearly.length > 12 ? 2 : 1);
     yearly.forEach(function (y, i) {
-      var hV = (y.value / max) * (c.height - 40), hP = (y.principal / max) * (c.height - 40);
-      ctx.fillStyle = '#9b7ede'; ctx.fillRect(i * bw + 4, c.height - 24 - hV, bw - 8, hV);
-      ctx.fillStyle = '#4a3f6e'; ctx.fillRect(i * bw + 4, c.height - 24 - hP, bw - 8, hP);
-      ctx.fillStyle = '#a79fc0'; ctx.font = '11px sans-serif';
-      ctx.fillText(y.year + '年', i * bw + 6, c.height - 8);
+      var hV = Math.max(0, (y.value / max) * (c.height - 40));
+      var hP = Math.max(0, (y.principal / max) * (c.height - 40));
+      // Side-by-side bars: principal (dark) left, future value (purple) right,
+      // so neither occludes the other even when value < principal (negative net return).
+      ctx.fillStyle = '#4a3f6e';
+      ctx.fillRect(i * bw + 4, c.height - 24 - hP, barW, hP);
+      ctx.fillStyle = '#9b7ede';
+      ctx.fillRect(i * bw + 4 + barW, c.height - 24 - hV, barW, hV);
+      if (i % labelStep === 0 || i === yearly.length - 1) {
+        ctx.fillStyle = '#a79fc0'; ctx.font = '11px sans-serif';
+        ctx.fillText(y.year + '年', i * bw + 6, c.height - 8);
+      }
     });
-    ctx.fillStyle = '#c9b8f2'; ctx.fillText('紫色=期末值，深色=累计本金', 6, 14);
+    ctx.fillStyle = '#c9b8f2'; ctx.fillText('左深色=累计本金，右紫色=期末值', 6, 14);
   }
   function calcSip() {
     var out = document.getElementById('sip-result');
@@ -57,7 +69,11 @@
         ' 期，累计本金 <b>' + fmt(r.principal) + ' 元</b>，期末值 <b>' + fmt(r.futureValue) +
         ' 元</b>，收益 <b>' + fmt(r.gain) + ' 元</b>。';
       drawSipChart(r.yearly);
-    } catch (e) { out.textContent = '输入有误：每月金额与年限须为正数。'; }
+    } catch (e) {
+      var c = document.getElementById('sip-chart');
+      c.getContext('2d').clearRect(0, 0, c.width, c.height);
+      out.textContent = '输入有误：每月金额须为正数，年限须为 1–40 的整数，预期收益与费率须填写有效数字（费率不小于 0）。';
+    }
   }
   document.getElementById('sip-calc').addEventListener('click', calcSip);
   calcSip();

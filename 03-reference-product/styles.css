@@ -14,7 +14,7 @@ select,input{background:var(--panel2);color:var(--ink);border:1px solid var(--li
 button{background:var(--accent);color:#17141f;border:0;border-radius:8px;padding:9px 22px;font-size:14px;font-weight:600;cursor:pointer}
 button:hover{background:var(--accent2)}
 .count{margin:0;color:var(--accent2);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:14px}
 .product{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
 .product h3{margin:0 0 4px;font-size:16px}
 .product .meta{color:var(--muted);font-size:12px;margin-bottom:10px}
@@ -24,10 +24,11 @@ button:hover{background:var(--accent2)}
 .formula{color:var(--muted);font-size:13px;line-height:1.7}
 #sip-result{font-size:15px;line-height:1.9;margin-bottom:10px}
 #sip-result b{color:var(--accent2)}
-canvas{max-width:100%;height:auto}
+canvas{display:block;max-width:100%;height:auto}
 fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:14px 16px}
 legend{padding:0 6px;font-size:14px}
 fieldset label{display:inline-flex;align-items:center;gap:6px;margin-right:18px;color:var(--ink);font-size:14px}
 .risk-out{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:16px}
 #risk-result{font-size:15px;line-height:2}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 36px}
+@media (max-width:480px){.hero{padding:36px 14px 18px}.hero h1{font-size:32px}main{padding:0 12px 28px}.card{padding:16px}.controls{gap:10px}select,input{max-width:100%}fieldset label{margin-right:10px}}

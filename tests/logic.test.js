@@ -140,3 +140,9 @@ test('input materials JSON deep-equals PRODUCTS on every field', () => {
   const data = require('../02-input-materials/products.json');
   assert.deepEqual(data.products, L.PRODUCTS);
 });
+
+test('SIP: tiny non-zero net rate stays precise (not zeroed)', () => {
+  const r = L.sipFutureValue({ monthly: 1000, years: 10, annualReturn: 1.000001, feeRate: 1 });
+  assert.ok(r.futureValue >= r.principal);
+  assert.ok(Math.abs(r.futureValue - 120000) < 1);
+});

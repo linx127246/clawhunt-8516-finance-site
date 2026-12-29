@@ -67,12 +67,17 @@
     if (fee < 0 || fee > 20) throw new Error('feeRate must be in [0, 20]');
     var n = years * 12;
     var r = (gross - fee) / 100 / 12;
-    var fv = r === 0 ? monthly * n : monthly * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+    function fvAt(m) {
+      if (r === 0) return monthly * m;
+      // expm1/log1p keeps precision for tiny non-zero monthly rates.
+      return monthly * (Math.expm1(m * Math.log1p(r)) / r) * (1 + r);
+    }
+    var fv = fvAt(n);
     var principal = monthly * n;
     var yearly = [];
     for (var y = 1; y <= years; y++) {
       var m = y * 12;
-      var v = r === 0 ? monthly * m : monthly * ((Math.pow(1 + r, m) - 1) / r) * (1 + r);
+      var v = fvAt(m);
       yearly.push({ year: y, principal: round2(monthly * m), value: round2(v) });
     }
     if (!Number.isFinite(fv) || !Number.isFinite(principal)) throw new Error('result out of range');

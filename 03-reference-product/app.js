@@ -51,7 +51,7 @@
       ctx.fillRect(i * bw + 4 + barW, c.height - 24 - hV, barW, hV);
       if (i % labelStep === 0 || i === yearly.length - 1) {
         ctx.fillStyle = '#a79fc0'; ctx.font = '11px sans-serif';
-        ctx.fillText(y.year + '年', i * bw + 6, c.height - 8);
+        ctx.fillText(y.year + '年', Math.min(i * bw + 6, c.width - 34), c.height - 8);
       }
     });
     ctx.fillStyle = '#c9b8f2'; ctx.fillText('左深色=累计本金，右紫色=期末值', 6, 14);

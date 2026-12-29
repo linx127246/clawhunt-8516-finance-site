@@ -1,0 +1,33 @@
+:root{--bg:#17141f;--panel:#221d30;--panel2:#2a2340;--ink:#ece8f5;--muted:#a79fc0;--accent:#9b7ede;--accent2:#c9b8f2;--line:#3a3157}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(160deg,#17141f,#241c38 55%,#17141f);color:var(--ink)}
+.hero{padding:56px 24px 28px;text-align:center}
+.eyebrow{letter-spacing:.35em;color:var(--accent2);font-size:12px}
+.hero h1{font-size:44px;margin:8px 0;letter-spacing:.12em}
+.sub{color:var(--muted);max-width:640px;margin:0 auto;line-height:1.7}
+main{max-width:980px;margin:0 auto;padding:0 20px 40px;display:grid;gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h2{margin:0 0 16px;font-size:20px}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:16px}
+label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+select,input{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+button{background:var(--accent);color:#17141f;border:0;border-radius:8px;padding:9px 22px;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:var(--accent2)}
+.count{margin:0;color:var(--accent2);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.product{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.product h3{margin:0 0 4px;font-size:16px}
+.product .meta{color:var(--muted);font-size:12px;margin-bottom:10px}
+.product dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0;font-size:13px}
+.product dt{color:var(--muted)} .product dd{margin:0;text-align:right}
+.badge{display:inline-block;padding:1px 8px;border-radius:99px;border:1px solid var(--accent);color:var(--accent2);font-size:12px}
+.formula{color:var(--muted);font-size:13px;line-height:1.7}
+#sip-result{font-size:15px;line-height:1.9;margin-bottom:10px}
+#sip-result b{color:var(--accent2)}
+canvas{max-width:100%;height:auto}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:14px 16px}
+legend{padding:0 6px;font-size:14px}
+fieldset label{display:inline-flex;align-items:center;gap:6px;margin-right:18px;color:var(--ink);font-size:14px}
+.risk-out{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:16px}
+#risk-result{font-size:15px;line-height:2}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 36px}

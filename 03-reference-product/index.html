@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>紫阙财富 · 虚构基金组合配置站（参考成品）</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">虚构演示 · 非投资建议</p>
+  <h1>紫阙财富</h1>
+  <p class="sub">按风险与期限筛选虚构基金产品，用定投试算器看清费率的影响，再用风险测评生成配置占比。</p>
+</header>
+
+<main>
+  <section class="card" id="products-section">
+    <h2>① 产品列表：按风险等级 / 期限筛选排序</h2>
+    <div class="controls">
+      <label>风险等级
+        <select id="risk-filter">
+          <option>全部</option><option>低</option><option>中低</option><option>中</option><option>高</option>
+        </select>
+      </label>
+      <label>最长持有期限
+        <select id="term-filter">
+          <option value="">不限</option><option value="6">≤ 6 个月</option>
+          <option value="12">≤ 12 个月</option><option value="24">≤ 24 个月</option><option value="60">≤ 60 个月</option>
+        </select>
+      </label>
+      <label>排序
+        <select id="sort-select">
+          <option value="">默认</option>
+          <option value="return-desc">年化收益从高到低</option>
+          <option value="fee-asc">费率从低到高</option>
+          <option value="term-asc">期限从短到长</option>
+        </select>
+      </label>
+      <p class="count" id="product-count" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <section class="card" id="sip-section">
+    <h2>② 定投复利试算器（含费率扣除）</h2>
+    <div class="controls">
+      <label>每月定投（元）<input id="sip-monthly" type="number" value="1000" min="1"></label>
+      <label>定投年限<input id="sip-years" type="number" value="10" min="1" max="40"></label>
+      <label>预期年化收益（%）<input id="sip-return" type="number" value="6" step="0.1"></label>
+      <label>年费率（%）<input id="sip-fee" type="number" value="1" step="0.05"></label>
+      <button id="sip-calc" type="button">试算</button>
+    </div>
+    <p class="formula">净年化 = 预期年化 − 年费率；月利率 r = 净年化/12；期末值 = 每月金额 × (((1+r)<sup>n</sup>−1)/r) × (1+r)，n = 年限×12，每月月初投入。</p>
+    <div id="sip-result" aria-live="polite"></div>
+    <canvas id="sip-chart" width="720" height="260"></canvas>
+  </section>
+
+  <section class="card" id="risk-section">
+    <h2>③ 风险测评：生成配置占比</h2>
+    <form id="risk-form"></form>
+    <button id="risk-submit" type="button">生成配置</button>
+    <div class="risk-out">
+      <div id="risk-result" aria-live="polite"></div>
+      <canvas id="risk-chart" width="300" height="300"></canvas>
+    </div>
+  </section>
+</main>
+<footer>本页全部产品、收益与机构均为虚构，仅用于 Visual Coding 题目演示，不构成任何投资建议。</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
